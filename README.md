@@ -4,7 +4,7 @@ This folder contains small Terraform examples and experiments created while foll
 
 ## What this workspace covers
 
-The examples in this repository cover topics such as:
+This repo is a compact Terraform revision guide for interview prep. The examples are small, but they cover the core ideas most often asked about:
 
 - Providers and authentication
 - Variables, locals, and input validation
@@ -14,86 +14,48 @@ The examples in this repository cover topics such as:
 - Loops with `for_each`, `count`, and dynamic blocks
 - Modules and workspaces
 
+## Fast review path
+
+If you want to refresh quickly, read these in order:
+
+1. `provider.tf` and `tf-settings.tf` — provider setup and Terraform constraints.
+2. `variables.tf` and `variable-definition-file.tf` — how inputs are declared and supplied.
+3. `input-validation.tf` — how to make variables safer.
+4. `data-block.tf` and `data-ec2.tf` — how data sources work.
+5. `ec2.tf`, `eip.tf`, `eip-sg.tf`, and `eip.output.tf` — a simple resource flow.
+6. `local-exec.tf`, `remote-exec.tf`, `creation-destroy-provisioner.tf`, and `provisioner-behavior.tf` — provisioners and execution timing.
+7. `lifecycle-meta-argument.tf` and `pre-condition.tf` — lifecycle and condition handling.
+8. `for_each.tf` and `dynamic.tf` — loops and dynamic blocks.
+9. `tf-modules/` and `workspace/` — reusable modules and environment separation.
+
 ## Current structure
 
 - Root level: small standalone Terraform experiments
 - `tf-modules/`: module-related examples
 - `workspace/`: workspace-specific examples
 
-## Why the current naming could be improved
+## Current topic index
 
-Some filenames are descriptive enough, while others are unclear or too short for future review, for example:
+Use this as a quick map of the files currently in the repo:
 
-- `spalat.tf`
-- `chek-block.tf`
-- `local-exec1.tf`
-- `moved.tf`
+- `main.tf` — basic Terraform root configuration and module entry point. Tip: start here to understand the overall layout.
+- `provider.tf` — AWS provider setup. Tip: this is the place to confirm the provider and region.
+- `tf-settings.tf` — Terraform version and provider version constraints. Tip: useful when checking compatibility.
+- `variables.tf` — variable declarations. Tip: good for seeing how inputs are defined.
+- `variable-definition-file.tf` — values passed from a variable definition file. Tip: helps connect `.tfvars` values to variables.
+- `input-validation.tf` — validation rules for input variables. Tip: a good example of making configs safer.
+- `list-data-type.tf`, `map.tf`, `set.tf`, `obj.tf`, `fetch-data-from-types.tf` — examples of Terraform collection and object data types. Tip: a `list` is like `["a", "b"]`, a `map` is like `{"name" = "dev"}`, a `set` is an unordered unique group, and an `object` is a fixed-shape structure like `{ name = "app", port = 80 }`.
+- `data-block.tf`, `data-ec2.tf` — data source examples. Tip: shows how to read existing AWS resources instead of creating them.
+- `ec2.tf`, `eip.tf`, `eip-sg.tf`, `eip.output.tf` — EC2, elastic IP, security group, and output examples. Tip: good for seeing a simple infrastructure flow end to end.
+- `local-exec.tf`, `remote-exec.tf`, `creation-destroy-provisioner.tf`, `provisioner-behavior.tf`, `tf-logs.tf` — provisioner examples and logging behavior. Tip: useful when learning when commands run during create or destroy.
+- `lifecycle-meta-argument.tf`, `pre-condition.tf` — lifecycle rules and preconditions. Tip: helpful for understanding control over resource updates.
+- `for_each.tf`, `dynamic.tf` — loops and dynamic blocks. Tip: good examples for reducing repetition in config.
+- `chek-block.tf` — assertion-style example. Tip: useful for validating assumptions in config.
+- `moved.tf` — moved block example. Tip: shows how to safely rename resources in state.
+- `spalat.tf` — splat expression example. Tip: handy for working with lists of resources quickly.
+- `tf-modules/` — module-based examples. Tip: a good starting point for reusable infrastructure patterns.
+- `workspace/` — workspace-specific examples. Tip: useful for seeing how environments are separated.
 
-These names may make sense while you are actively working, but they are harder to revisit later.
+## Notes
 
-## Recommended organization
-
-For easier future review, I recommend this approach:
-
-1. Keep one topic per file.
-2. Use numbered prefixes for lesson order.
-3. Group related examples into folders.
-4. Avoid keeping old implementations commented inside the same file.
-5. Keep generated files and state files out of the main review flow.
-
-## Suggested naming convention
-
-Use names like:
-
-- `01-provider.tf`
-- `02-variables.tf`
-- `03-data-sources.tf`
-- `04-ec2.tf`
-- `05-security-group.tf`
-- `06-provisioners.tf`
-- `07-lifecycle.tf`
-- `08-modules.tf`
-- `09-workspaces.tf`
-
-## Recommended folder structure
-
-A cleaner structure for this repository would be:
-
-```text
-terraform-udemy/
-  README.md
-  lessons/
-    01-provider/
-    02-variables/
-    03-data-sources/
-    04-ec2/
-    05-provisioners/
-    06-modules/
-    07-workspaces/
-  modules/
-  notes/
-```
-
-## About commenting old implementations
-
-It is better not to keep old implementations commented inside the same file when creating a new example. A better pattern is:
-
-- create a new file for the new concept, or
-- create a new folder per lesson, or
-- move old examples to an `archive/` or `notes/` folder.
-
-This makes the current example easier to understand and keeps the history clean.
-
-## Practical tip for this repo
-
-If you want to keep this workspace simple for now, the easiest next step is:
-
-- keep the current files as learning notes,
-- add clear names to new files going forward,
-- and use this README as the index for what each topic covers.
-
-If you want, the next improvement can be to rename the existing files into a consistent numbered pattern and group them by topic.
-
-## Initial commit note
-
-This repository is being committed in a raw learning state first, so the next step can be refactoring and cleanup without losing the original examples.
+This repo is still a learning playground, so the files are intentionally small and focused on one Terraform concept at a time.
